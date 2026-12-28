@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ڕاهێنانی وانەکان</title>
+<meta name="claude:search" content="A study and quiz app for five courses: IT Fundamentals, Database Concepts, Matrices, Kurdology and English listening and speaking. Read short chapter summaries, then practise multiple choice, true or false, fill in the blank and matching questions, or take a mixed exam. Kurdish Sorani interface with English content.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+:root{color-scheme:light;--bg:#f4f5fb;--card:#fff;--ink:#171a33;--soft:#636884;--line:#e3e5f0;--acc:#4a46d6;--on:#fff;--ok:#dcf5e4;--no:#fde3e3;--good:#1f9d57;--bad:#d9484b;--hero:#1e1b4b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1020;--card:#181b31;--ink:#eceefa;--soft:#a0a5c4;--line:#2b2f4d;--acc:#8f8bff;--on:#10102a;--ok:#163d29;--no:#4a2229;--hero:#232056}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1020;--card:#181b31;--ink:#eceefa;--soft:#a0a5c4;--line:#2b2f4d;--acc:#8f8bff;--on:#10102a;--ok:#163d29;--no:#4a2229;--hero:#232056}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:16px 16px 48px}
+h1{font-size:1.5rem;font-weight:800;margin:14px 0 6px}h2{font-size:1.08rem;margin:18px 0 8px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+button{cursor:pointer;transition:border-color .15s}button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.go{background:var(--acc);color:var(--on);border:0;font-weight:700}
+.list button{display:block;width:100%;margin:9px 0;text-align:start;box-shadow:0 1px 3px #0000000d}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.row button{flex:1 1 140px}
+.hero{background:var(--hero);color:#fff;border-radius:20px;padding:20px}.hero h1{margin:0}.hero p{margin:4px 0 12px;opacity:.85}
+.list button.card{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px}
+.badge{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--c)}
+.grow{flex:1;min-width:0;display:block;font-weight:700}.grow small{display:block;font-weight:400}
+.bar{display:block;height:8px;border-radius:9px;background:#8886;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--good)}.bar.has{background:var(--bad)}
+.prog i{background:var(--acc)}.bar.prog.has{background:#8886}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px 12px;margin-top:10px}
+.ok,.no{border-radius:12px}.ok{background:var(--ok)!important;border-color:var(--good)!important}.no{background:var(--no)!important;border-color:var(--bad)!important}p.ok,p.no{padding:8px 14px;font-weight:700}
+ul{padding-inline-start:20px}li{margin-bottom:8px}small{color:var(--soft)}.hero small{color:#fff}
+input,select{width:100%;box-sizing:border-box;margin-bottom:8px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;max-width:150px;border:0;font-size:.85rem;padding:6px}
+body{padding-bottom:80px}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e1b4b"><link rel="apple-touch-icon" href="icon-192.png"></head><body><main id="app"></main>
+<footer style="text-align:center;padding:0 16px 24px;color:var(--soft);font-size:.85rem"><bdi dir="ltr"><b>© 2026 producer mardin</b></bdi><br>دیزاین و ڕێکخستن · ناوەڕۆکی وانەکان مافی خاوەنەکانیەتی</footer>
+<nav class="nav" id="nav"></nav>
+<script>
+// s: summary, m: MCQ (first option is correct), t: statement|1/0, f: blank|answers, p: term=meaning
+const C=[
+{n:"IT Fundamentals",
+s:["IT: using computers, software and networks to create, store, process, protect and exchange information. ICT is broader: adds communication (telephony, broadcasting, mobile).","Data = raw facts; information = processed data with meaning; knowledge = information applied to act.","Six components: hardware, software, data, networks, people, procedures.","History: abacus, Pascaline 1642, Jacquard loom 1804, Babbage’s Difference 1822 and Analytical Engine 1837, Ada Lovelace 1843; ENIAC 1945, transistor 1947, integrated circuit 1958.","Generations: vacuum tubes, transistors, ICs, microprocessors (1971), AI. ARPANET 1969, IBM PC 1981, Web 1991.","Types: analog, digital, hybrid; supercomputer, mainframe, server, workstation, PC, mobile, embedded.","IPO cycle: input, process, output (plus storage)."],
+m:["Which was used in first-generation computers?|Vacuum tubes|Transistors|Integrated circuits|Microprocessors","Who wrote what is often called the first program?|Ada Lovelace|Charles Babbage|Blaise Pascal|Alan Turing","Which computer handles millions of bank transactions?|Mainframe|Workstation|Embedded system|Smartphone"],
+t:["Every IT system is part of ICT.|1","People and procedures are not components of an IT system.|0","A mercury thermometer is an analog device.|1"],
+f:["The first commercial microprocessor was the Intel ___ (1971).|4004","The network that grew into the internet is ___.|arpanet"],
+p:["Data=Raw facts with no context","Information=Data processed into meaning","Knowledge=Information applied to act","Embedded system=Computer inside a car or appliance"]},
+{n:"Data and Digital Information",
+s:["Computers use binary: transistors are on (1) or off (0); reliable, simple, universal. n bits give 2ⁿ values.","8 bits = 1 byte. KB = 1,000 bytes; KiB = 1,024. A 1 TB drive shows about 931 GB in Windows.","File size in bytes (B), network speed in bits (Mbps). Time = bits ÷ bits per second. 1 GB at 100 Mbps = 80 s.","ASCII: 7 bits, 128 characters. Unicode covers all languages; UTF-8 uses 1–4 bytes.","Image size = width × height × bytes per pixel. 24-bit color = 16,777,216 colors.","Sound: sampling rate, bit depth, channels. CD: 44,100 Hz, 16-bit, stereo. Video = frames (24–60 fps) + audio.","Lossless (ZIP, PNG, FLAC) restores exactly; lossy (JPEG, MP3, MP4) removes detail."],
+m:["How many values can 8 bits represent?|256|8|128|1024","01000001 in decimal is…|65|41|129|33","Which format is lossy?|JPEG|PNG|ZIP|FLAC"],
+t:["ASCII can encode Kurdish letters.|0","100 Mbps is about 12.5 MB per second.|1","SVG stores shapes rather than pixels.|1"],
+f:["The smallest dot in an image is called a ___.|pixel","One byte equals ___ bits.|8|eight"],
+p:["KiB=1,024 bytes","UTF-8=1 to 4 bytes per character","Full HD=1920 × 1080","Hz=Times per second"]},
+{n:"Computer Hardware",
+s:["Von Neumann: program and data share main memory; CPU (control unit, ALU, registers), input, output, buses.","Machine cycle: fetch, decode, execute, store.","CPU speed depends on clock (GHz), cores, threads, cache and design. GPU has thousands of simple parallel cores.","Memory hierarchy, fastest first: registers, cache, RAM, SSD, HDD.","RAM is volatile; ROM keeps data (BIOS/UEFI). SRAM for cache, DRAM for main memory.","Up to: HDD 160 MB/s, SATA SSD 550 MB/s, NVMe PCIe 4.0 ~7,000, PCIe 5.0 14,000+.","Buses: data, address, control. PSU converts AC to DC; UPS covers power cuts."],
+m:["Which part does math and comparisons?|ALU|Control unit|Cache|PSU","Which is the fastest memory?|Registers|RAM|SSD|Cache","Which bus says where in memory to read or write?|Address bus|Data bus|Control bus|USB"],
+t:["RAM keeps its data when power is off.|0","SSDs have no moving parts.|1","GHz alone decides CPU speed.|0"],
+f:["The machine cycle: fetch, ___, execute, store.|decode","The firmware chip that starts the PC is called BIOS or ___.|uefi"],
+p:["GPU=Parallel processing of graphics and AI","PSU=Converts AC to DC","NVMe=SSD connected through PCIe","UPS=Keeps power during a cut"]},
+{n:"Software and Operating Systems",
+s:["System software runs the computer (OS, drivers, utilities, firmware); application software does user tasks.","OS manages processes, memory, files, devices, security and interface. Parts: kernel, drivers, file system, shell, utilities.","Process states: new, ready, running, waiting, terminated.","Virtual memory moves unused data to the SSD; heavy swapping is slow.","File systems: NTFS (Windows), APFS (Apple), ext4 (Linux), FAT32/exFAT (USB). 32-bit limit: 4 GB RAM.","Commands Windows/Linux: dir/ls, copy/cp, move/mv, del/rm, cls/clear, cd, mkdir.","Boot: power, firmware POST, bootloader, kernel, login.","Licences: proprietary, SaaS, freeware, shareware, open source. Version major.minor.patch. SDLC: planning, analysis, design, build, testing, deployment, maintenance."],
+m:["The core of an OS is the…|Kernel|Shell|Driver|Utility","Linux command to list files:|ls|dir|cls|cp","A process waiting only for the CPU is in which state?|Ready|Waiting|New|Terminated"],
+t:["Freeware always includes the source code.|0","Linux was created by Linus Torvalds in 1991.|1","A 64-bit app can always run on a 32-bit OS.|0"],
+f:["The Linux command to make a folder is ___.|mkdir","Using the SSD as extra RAM is called ___ memory.|virtual"],
+p:["NTFS=Windows file system","ext4=Linux file system","Real-time OS=Airbags and medical devices","Patch=Bug and security fixes"]},
+{n:"Internet, Web and Cloud",
+s:["Internet = global network infrastructure (ARPANET 1969); Web = linked pages, one service on it (Berners-Lee).","Connections: fiber, cable/DSL, 4G/5G, satellite, public Wi-Fi. Wi-Fi is not the internet.","URL: scheme, domain, path, query. Search engines: crawl, index, rank.","Email: To, CC (visible), BCC (hidden).","Cloud (NIST): on-demand self-service, broad access, resource pooling, rapid elasticity, measured service.","SaaS (use the app), PaaS (build apps), IaaS (rent virtual machines). Public, private, hybrid, community.","Benefits: access, scaling, collaboration. Risks: needs internet, cost, privacy, outages, vendor lock-in."],
+m:["Gmail is an example of…|SaaS|PaaS|IaaS|Private cloud","Which search finds only PDF files?|filetype:pdf|site:pdf|-pdf|\"pdf\"","Amazon EC2 is…|IaaS|SaaS|PaaS|Community cloud"],
+t:["The Web and the internet are the same thing.|0","BCC recipients are hidden from others.|1","HTTPS means the connection is encrypted.|1"],
+f:["Programs that follow links and download pages are called ___.|crawlers|crawler","A mix of public and private cloud is a ___ cloud.|hybrid"],
+p:["SaaS=Ready-to-use application","PaaS=Platform for developers","IaaS=Rented servers and storage","URL=Web address"]},
+{n:"IT Security",
+s:["CIA triad: confidentiality, integrity, availability. Terms: asset, vulnerability, threat, attack, risk (likelihood × impact), control.","Attackers: cybercriminals, hacktivists, nation-states, insiders, script kiddies; ethical hackers are authorised testers.","Malware: virus, worm, trojan, ransomware, spyware, adware, botnet.","Social engineering: phishing, spear phishing, smishing, vishing, quishing, pretexting.","Attacks: DDoS, man-in-the-middle, password, SQL injection, DNS, zero-day.","Protect: defense in depth, long unique passphrases, MFA (know, have, are), encryption (symmetric one key; asymmetric public/private), firewall, updates, 3-2-1 backup.","NIST CSF 2.0: Govern, Identify, Protect, Detect, Respond, Recover. SIFT: Stop, Investigate, Find, Trace."],
+m:["Malware that spreads by itself over networks:|Worm|Virus|Trojan|Adware","A DDoS attack mainly breaks…|Availability|Confidentiality|Integrity|Encryption","Phishing by voice call is…|Vishing|Smishing|Quishing|Pretexting"],
+t:["NIST recommends forcing password changes regularly.|0","In 3-2-1 backup, one copy is off-site.|1","SMS codes are the strongest form of MFA.|0"],
+f:["Malware that encrypts files and demands payment is ___.|ransomware","Unreadable encrypted data is called ___.|ciphertext"],
+p:["Confidentiality=Only authorised people see data","Integrity=Data stays accurate","Availability=Systems work when needed","Zero-day=Flaw unknown to the vendor"]},
+{n:"Artificial Intelligence",
+s:["AI: computers doing tasks that need human intelligence. 1950 Turing test, 1956 the term AI, 1997 Deep Blue, 2016 AlphaGo, 2017 Transformer, 2022 ChatGPT.","Narrow AI (all of today’s), AGI and superintelligence (do not exist).","AI ⊃ machine learning ⊃ deep learning ⊃ generative AI. Building blocks: data, algorithms/models, computing power.","Learning: supervised (labelled), unsupervised (patterns), reinforcement (rewards).","NLP handles human language. LLMs predict the next token: fluent is not the same as correct.","Prompt: role, task, context, format, constraints. Limits: hallucination, cutoff, bias, privacy, cost. Always verify.","EU AI Act risk levels: unacceptable (banned), high, limited, minimal."],
+m:["Learning from labelled examples is…|Supervised|Unsupervised|Reinforcement|Programming","When was the term “artificial intelligence” launched?|1956|1950|1997|2012","Under the EU AI Act, social scoring is…|Unacceptable risk|High risk|Limited risk|Minimal risk"],
+t:["AGI already exists today.|0","An LLM can invent references that do not exist.|1","Deep learning is a part of machine learning.|1"],
+f:["Confident but false AI output is called a ___.|hallucination","An LLM processes words or pieces of words called ___.|tokens|token"],
+p:["Unsupervised=Finds hidden groups","Reinforcement=Trial and error with rewards","NLP=Understanding human language","Prompt=Instruction given to AI"]},
+{n:"IT Management",
+s:["IT role: support, enabler, strategic partner. Systems: TPS (operational), MIS/DSS (tactical), dashboards (strategic). ERP, CRM, SCM.","IT department is led by the CIO; security by the CISO.","ITSM/ITIL 4: plan, improve, engage, design and transition, obtain/build, deliver and support.","Incident, service request, problem, change. Support levels 1–3. SLA: promised quality; 99.9% uptime ≈ 8.8 hours down a year.","Project: initiating, planning, executing, monitoring, closing. Triple constraint: scope, time, cost. Gantt chart.","Governance sets direction; policies (acceptable use, BYOD…). TCO = whole-life cost.","Sourcing: build, buy, SaaS, outsource. BCP keeps the organisation working; DRP restores IT; RPO = data loss, RTO = recovery time.","B2C, B2B, C2C, G2C; digital transformation changes processes and culture."],
+m:["The root cause of repeated incidents is a…|Problem|Change|Service request|Ticket","Which system links all departments with one database?|ERP|TPS|CRM|SCM","How fast systems must be recovered:|RTO|RPO|SLA|TCO"],
+t:["TCO is only the purchase price.|0","A password reset is a service request.|1","Adding scope without time or money is called scope creep.|1"],
+f:["A written promise about service quality is an ___.|sla|service level agreement","Task bars on a timeline form a ___ chart.|gantt"],
+p:["CRM=Customer relationships","SCM=Supply chain","BYOD=Personal devices at work","RPO=How much data can be lost"]},
+{n:"Ethics, Society, Emerging Tech",
+s:["Law says what we must do; ethics asks what we should do. Lenses: consequences, rights and duties, fairness, character.","ACM code: benefit society, avoid harm, honesty, fairness, respect ideas, privacy, confidentiality.","GDPR: transparency, purpose limitation, minimisation, accuracy, storage limitation, security.","IP: copyright (automatic), patent (~20 years), trademark, trade secret.","AI ethics: bias, transparency, accountability, deepfakes. Testing a system without written permission is a crime.","Digital divide: access, skills, language, disability. Green IT and e-waste. Health: 20-20-20.","IoT, blockchain, quantum computing (qubits), VR/AR/MR, robotics."],
+m:["Which protects a brand’s logo?|Trademark|Patent|Copyright|Trade secret","“Collect only what you need” is…|Data minimisation|Accuracy|Storage limitation|Transparency","Which adds digital objects to the real world?|AR|VR|IoT|Blockchain"],
+t:["Copyright must be applied for before it exists.|0","Blockchain records are very hard to change.|1","A large quantum computer could break today’s public-key encryption.|1"],
+f:["Quantum computers use ___.|qubits|qubit","The EU data protection law is called ___.|gdpr"],
+p:["IoT=Connected objects with sensors","Deepfake=Realistic AI-made fake media","Patent=Protects inventions","VR=Fully computer-made world"]}];
+C.push(
+{n:"Database: Introduction and DBMS",
+s:["Database: organised collection of data used to store, manage and retrieve information.","Data = raw, unorganised facts; information = organised, meaningful data; knowledge = evaluated information used purposefully.","DBMS: programs controlling creation, storage, maintenance, search and retrieval. It takes app requests and instructs the OS.","Advantages: development controlled by DBAs, data independence, efficient access, integrity and security, crash recovery, concurrent access.","Access, Oracle, MySQL, SQL Server. Access objects: tables, relationships, queries, forms, reports, macros, modules (VBA).","Table: rows (records, tuples), columns (fields, attributes). A field has a name, size and data type.","Types: Short Text (255), Long Text, Number, AutoNumber, Date/Time, Currency, Yes/No, Calculated, Hyperlink, Attachment, OLE Object, Lookup."],
+m:["A DBMS is…|A set of programs that controls a database|A single table|A piece of hardware|A spreadsheet file","A row in a table is also called a…|Record|Field|Attribute|Domain","Which Access object automates repetitive tasks?|Macro|Form|Report|Table"],
+t:["Short Text holds up to 255 characters.|1","A DBMS lets only one user connect to the database.|0","Data becomes information when it gets context.|1"],
+f:["The type that generates unique numbers automatically is ___.|autonumber","Protection from the effects of system failures is crash ___.|recovery"],
+p:["Forms=Enter and edit data","Reports=Formatted output for printing","Queries=Retrieve and filter data","Modules=VBA code"]},
+{n:"Database: Abstraction, Models, Keys",
+s:["Levels: physical (how data is stored, lowest), logical (what data and relationships), view (part of the database, highest).","Models: ER, relational, object-based, network, hierarchical.","ER: entity, entity set, relationship, relationship set, attribute, domain (allowed values).","Relational model: data in tables; each tuple has a unique key.","Primary key: unique, not NULL, one per table. Composite key: more than one field.","Foreign key: child table column matching the parent table’s primary key."],
+m:["The lowest level of abstraction is…|Physical|Logical|View|External","The set of allowed values of an attribute is its…|Domain|Entity set|Tuple|Key","OrderNum + PartNum as one key is a…|Composite primary key|Foreign key|Domain|Entity set"],
+t:["A primary key may contain NULL.|0","A table can have only one primary key.|1","The view level describes the entire database.|0"],
+f:["A key that links a child table to a parent table is a ___ key.|foreign","ER stands for Entity ___.|relationship"],
+p:["Physical level=How data is stored","Logical level=What data is stored","View level=Part of the database","Entity=A uniquely identifiable thing"]},
+{n:"Database: Relational Design",
+s:["Relational database: tables with unique names; rows and columns.","Schema = overall logical design, rarely changes. Instance = the data at a particular moment.","Design steps: purpose, gather information, divide into tables, columns, primary keys, relationships, refine, normalise.","Cardinality: 1:1 (split a table, restrict sensitive data), 1:M (one customer, many orders), M:N (needs a junction table such as OrderDetails).","Referential integrity: foreign key values and data types match the related primary key.","Cascade update changes matching foreign keys; cascade delete removes related child records (prevents orphans)."],
+m:["A snapshot of the data at one moment is the…|Instance|Schema|Domain|Model","Orders and Products (many on both sides) is…|M:N|1:1|1:M|M:1","Deleting a parent also deletes its children with…|Cascade delete|Cascade update|Normalisation|A parameter query"],
+t:["The schema changes every time a record is inserted.|0","An M:N relationship is implemented with a junction table.|1","A foreign key value missing from the parent violates referential integrity.|1"],
+f:["The overall design of a database is called the ___.|schema","Child records without a parent are called ___ records.|orphaned|orphan"],
+p:["1:1=Employee and personal details","1:M=Customer and orders","M:N=Orders and products","Cascade update=Changes follow the primary key"]},
+{n:"Database: Queries",
+s:["Query: request for data, action or analysis. Shows chosen fields, combines sources, filters records.","Create with Query Wizard or Design View; see results in Datasheet View.","Types: select, parameter, totals, crosstab, make-table, append, update, delete.","Parameter query asks for a value when run, e.g. [Enter the Order Number:].","Operators: = <> > < >= <=; And, Or, Not; Between, In, Is Null, Like (wildcards); + - * / \\ (integer division) Mod ^.","Action queries (delete, update, append, make-table) change many records and cannot be undone: back up first.","Delete removes whole records; append adds records (only matching fields); update changes data; make-table creates a new table."],
+m:["Which is an action query?|Append|Select|Parameter|Crosstab","“Not equal to” is written…|<>|!=|=/|><","To raise all prices by 10% use…|Update query|Append query|Delete query|Select query"],
+t:["A delete query can delete only selected fields of a record.|0","An action query can be undone easily.|0","A select query can use another select query as a source.|1"],
+f:["The operator that works with wildcards is ___.|like","In Access, 17 Mod 5 = ___.|2","In Access, 17 \\ 5 = ___.|3"],
+p:["Append=Adds records to a table","Make-table=Creates a new table","Parameter=Prompts for a value","Between=Range of two values"]},
+{n:"Database: Normalization",
+s:["Normalisation organises data to minimise redundancy by splitting large tables into smaller related ones.","Benefits: less redundancy, no update anomalies, easier management.","1NF: no repeating elements or groups; each row has a primary key.","2NF: every non-key column depends on the whole composite key. Account Notes depends only on Account Type, so it moves out.","3NF: no non-key column depends on another non-key column. City Name and City Number move to a City table."],
+m:["Which form removes partial dependency on a composite key?|2NF|1NF|3NF|None","The main goal of normalisation is to…|Minimise redundancy|Add duplicate columns|Make one big table|Delete keys","In the bank example, the key of the accounts table is…|Person ID + Account Type|Person ID|Account Type|City Number"],
+t:["A table with a single-field key that is in 1NF also satisfies 2NF.|1","3NF allows a non-key field to depend on another non-key field.|0","Different addresses for one employee is an update anomaly.|1"],
+f:["1NF, 2NF and 3NF are levels of ___.|normalization|normalisation","Repetition of data is called data ___.|redundancy"],
+p:["1NF=No repeating groups","2NF=Depends on the whole key","3NF=No dependency between non-key fields","Update anomaly=Inconsistent copies of data"]},
+{n:"Matrices: Basics and Operations",
+s:["Rows are separated by ; here. [1 3 5; 2 4 8] has order 2×3 (rows × columns).","aᵢⱼ is the element in row i, column j.","Types: row, column, square, rectangular, zero.","Equal matrices: same order and same elements.","Add or subtract only same orders. Scalar: multiply every element.","AB exists only if columns of A = rows of B; (m×n)(n×p) = m×p.","A+B = B+A, but usually AB ≠ BA. (AB)C = A(BC), A(B+C) = AB+AC, AI = IA = A."],
+m:["Order of [1 3 4; 7 5 2; 4 0 8; 9 2 1]:|4×3|3×4|4×4|3×3","[2 5; 7 9] + [3 1; 0 2] =|[5 6; 7 11]|[5 6; 7 18]|[6 5; 0 18]|[−1 4; 7 7]","A is 2×3 and B is 2×2. Which is defined?|BA, order 2×3|AB, order 2×2|A+B|AB, order 2×3"],
+t:["Matrix multiplication is commutative.|0","Two matrices of different orders can be added.|0","A zero matrix has all elements zero.|1"],
+f:["A = [2 5 7; 3 6 9], B = [1 7; 0 9; 4 2]. The top-left element of AB is ___.|30","For the same A and B, the bottom-right element of AB is ___.|93"],
+p:["Row matrix=One row","Column matrix=One column","Square matrix=Rows equal columns","Rectangular matrix=Rows differ from columns"]},
+{n:"Matrices: Special Types and Transpose",
+s:["Diagonal: square, zero outside main diagonal. Scalar: diagonal with equal values. Identity: ones on diagonal.","Upper triangular: zeros below the diagonal. Lower: zeros above.","Transpose Aᵗ swaps rows and columns; m×n becomes n×m.","(Aᵗ)ᵗ = A, (A+B)ᵗ = Aᵗ+Bᵗ, (kA)ᵗ = kAᵗ, (AB)ᵗ = BᵗAᵗ.","Symmetric: Aᵗ = A."],
+m:["(AB)ᵗ equals…|BᵗAᵗ|AᵗBᵗ|AB|BA","[4 0 0; 0 4 0; 0 0 4] is a…|Scalar matrix|Identity matrix|Zero matrix|Row matrix","Transpose of [2 3 4; 1 0 9]:|[2 1; 3 0; 4 9]|[1 2; 0 3; 9 4]|[4 3 2; 9 0 1]|[2 3; 4 1; 0 9]"],
+t:["The identity matrix is symmetric.|1","Upper triangular means zeros above the diagonal.|0","The transpose of a row matrix is a column matrix.|1"],
+f:["If A is 3×5, Aᵗ is 5×___.|3","A matrix with Aᵗ = A is called ___.|symmetric"],
+p:["Diagonal=Zeros off the main diagonal","Identity=Ones on the diagonal","Lower triangular=Zeros above the diagonal","Upper triangular=Zeros below the diagonal"]},
+{n:"Matrices: Determinants, Cofactors, Inverse",
+s:["Only square matrices have determinants. 2×2 [a b; c d]: ad − bc.","3×3 [a b c; d e f; g h i]: a(ei−fh) − b(di−fg) + c(dh−eg). Note the minus before b.","Sarrus (3×3 only): downward products minus upward products.","det = 0: singular, no inverse. det ≠ 0: invertible. Swapping rows changes the sign; identical rows give 0.","Minor Mᵢⱼ: delete row i and column j. Cofactor = (−1)ⁱ⁺ʲ Mᵢⱼ; signs + − + / − + − / + − +.","2×2 inverse: (1/(ad−bc)) [d −b; −c a]. 3×3: (1/det) × transpose of cofactor matrix. AA⁻¹ = I."],
+m:["det [3 4; 2 5] =|7|23|−7|15","det [1 2 3; 6 3 8; 5 2 1] =|46|−90|−26|90","Which matrix has no inverse?|[1 2; 2 4]|[2 1; 3 2]|[1 5; 2 3]|[1 0; 0 1]"],
+t:["A 2×3 matrix has a determinant.|0","If two rows are identical, det = 0.|1","The sign of cofactor position (1,2) is negative.|1"],
+f:["det [2 1 3; 0 2 4; 5 3 2] = ___|-26","A = [1 5; 2 3]. det A = ___|-7","A = [1 2 5; 3 4 0; 1 8 6]. The minor M11 = ___|24"],
+p:["Minor=Determinant after deleting a row and column","Cofactor=Signed minor","Singular=Determinant is zero","Adjugate=Transpose of the cofactor matrix"]},
+{n:"Matrices: Cramer’s Rule",
+s:["Solves linear systems when equations = unknowns and D ≠ 0.","D is the coefficient determinant. For Dx, Dy, Dz replace that variable’s column with the constants.","x = Dx/D, y = Dy/D, z = Dz/D.","If D = 0 there is no unique solution: none or infinitely many; use another method such as Gaussian elimination."],
+m:["For 2x+y=7, x+3y=11, D =|5|7|6|−5","To find Dy we replace…|The y column with the constants|The x column|The first row|The diagonal","x+y=4, 2x+2y=8 has…|Infinitely many solutions|One solution|No solution|Two solutions"],
+t:["Cramer’s rule works when D = 0.|0","For 2x+y=7, x+3y=11: x=2, y=3.|1"],
+f:["x+y+z=6, 2x+y+z=8, x+2y+z=9. y = ___|3","2x+y+z=7, x+2y+z=8, x+y+2z=9. z = ___|3"],
+p:["D=Coefficient determinant","Dx=x column replaced","x=Dx divided by D","D equals 0=No unique solution"]},
+{n:"Matrices: Applications",
+s:["Adjacency matrix: square; 1 = direct connection, 0 = none.","Undirected network: symmetric, row sum = number of connections; zero diagonal without self-links. Directed: need not be symmetric.","Uses: routing, communication networks, social networks (mutual friends), website links.","Production: [10 20; 5 15] × [2; 3] = [80; 55] material cost per unit.","Route counts: row sums = outgoing, column sums = incoming.","Distances: 0 to itself, ∞ no direct road. A→D: ABD 190, ABCD 290, ACD 300, ACBD 360. Shortest is 190 km."],
+m:["A server linked to 4 computers has a row sum of…|4|1|5|8","The adjacency matrix of an undirected network is…|Symmetric|Always zero|A row matrix|Always the identity","Shortest distance from A to D (km):|190|290|300|360"],
+t:["∞ means there is no direct route.|1","A directed network’s matrix must be symmetric.|0"],
+f:["[10 20; 5 15] × [2; 3] has first element ___.|80","The matrix showing network connections is the ___ matrix.|adjacency"],
+p:["1=Direct connection","0=No direct connection","Row sum=Outgoing links","Column sum=Incoming links"]}
+);
+const S=[["تەکنەلۆجیای زانیاری (IT)",0,9],["داتابەیس (Database)",9,14],["ماتریکس (Matrices)",14,19]];
+const G=(n,s,g,m=[])=>C.push({n,s,g:g.split(';'),m,t:[],f:[],p:[]});
+G("کوردۆلۆجی: پێناسە و مێژوو",["کوردۆلۆجی زانستێکی تێکەڵە بۆ لێکۆڵینەوەی ئەکادیمی لە هەموو لایەنەکانی کورد و کوردستان.","سەرەتا لقێکی ڕۆژهەڵاتناسی بووە و لە کۆتایی سەدەی ١٩ لێی جیابووەوە.","کێشەکان: نەبوونی میتۆدی یەکگرتوو، کاریگەری ئایدۆلۆژی و سیاسی، کەمی سەرچاوە."],
+"کورد=بەشی یەکەمی زاراوەکە کە ئاماژەیە بۆ نەتەوە;لۆجی=بەواتای زانست و زانین;ئەناتۆلی لیوکین=لە ١٩٢٩ زاراوەی کوردۆلۆجی لە کاری ئەکادیمیدا بەکارهێنا;عەبدوڵڵا جەودەت=لە ١٩١٣ زاراوەکەی لە گۆڤاری ڕۆژی کورد بەکارهێنا;جەلادەت بەدرخان=لە ١٩٣٤ زاراوەکەی لە گۆڤاری هاوار بەکارهێنا;یەریڤان=شاری کۆنفرانسی کوردناسیی ساڵی ١٩٣٤;گارزۆنی=قەشەی ئیتالی کە ١٨ ساڵ لە کوردستان مایەوە;ئۆسکار مان=زانای ئەڵمانی کە لە ١٩٠١ە سێ ساڵ لە زمانی کوردی کۆڵیەوە;تەبەری=خاوەنی کتێبی تاریخ الأمم والملوک;ئیبن ئەسیر=خاوەنی کتێبی الکامل فی التاریخ;ئیبن حەوقەل=لە کتێبی صورة الأرض نەخشەی کوردستانی کێشا;شەرەفخانی بەدلیسی=لێکۆڵەرێکی کوردی بواری مێژوو و خاوەنی شەرەفنامە;عەلائەدین سەجادی=لێکۆڵەرێکی کوردی بواری ئەدەب;قاسملۆ=لێکۆڵەرێکی کوردی بواری سیاسەت;زەبیحی=لێکۆڵەرێکی کوردی بواری جوگرافیا;ڤاسلی گاگارا=بازرگانی ڕووس کە لە ١٦٣٤ تا ١٦٣٧ بە شارەکاندا گەڕا;دیرک کینان=نووسەری کتێبی کوردەکان و کوردستان ١٩٦٤;جۆیس بلۆ=دانەری فەرهەنگی کوردی فەڕەنسی ئینگلیزی;زەینەفۆن=سەرلەشکرێکی یۆنانی کە باسی کوردی کردووە");
+G("کوردۆلۆجی: زمان و دیالێکت",["چوار پێناسەی زمان: چۆمسکی، بلۆک و تراگەر، ساپیر، مارتنێت.","خێزانەکان: هیندۆ ئەوروپی (کوردی لە کۆمەڵەی ئێرانی)، سامی، ئۆراڵی ئەڵتایی، چینی.","زمانی ستاندارد بە ڕێگەی کلاسیک یان پلان: هەڵبژاردن، بەسیستەمکردن، هەمەلایەنکردن، جێبەجێکردن، قبوڵکردن."],
+"چۆمسکی=زمان کۆمەڵە ڕستەیەکە کە ڕێزمان دەریان دەکات;بلۆک و تراگەر=زمان کۆمەڵە ڕەمزێکی دەنگییە بۆ لەیەکتر گەیشتن;ساپیر=زمان هۆیەکی ناغەریزی تایبەت بە مرۆڤە بۆ دەربڕینی هەست;مارتنێت=جەخت لەسەر ئەرک و فەرمانی زمان دەکاتەوە;Bow-wow=تیۆری لاساییکردنەوەی دەنگەکانی سروشت;Yo-heave-ho=تیۆری کۆششی جەستە و هێزی ماسوولکە;داروین=تیۆری گەشە و پەرەسەندنی زمان;ماکس مۆلەر=تیۆرەکەی داروینی بە نالۆژیکی زانی;تیۆری ڕێککەوت=زمان لەخۆیەوە دروست بووە;ئێرانی=ئەو کۆمەڵەیەی زمانی کوردی تێدایە;خێزانی سامی=عەرەبی و عیبری و ئاشووری دەگرێتەوە;خێزانی ئۆراڵی=فنلەندی و ئەستۆنی و مەجەری دەگرێتەوە;دیالێکتی پیشەیی=شێوازی ئاخاوتنی پزیشک و ئەندازیار و کرێکار;دیالێکتی پەتی=دیالێکتی فەرمیی نووسین و خوێندن;دیالێکتی هەڕەمەکی=شێوەزاری سەر شەقام و بازاڕ;زمانی ستاندارد=شێوەزارێک کە بە ئەنقەست بۆ دامودەزگا فەرمییەکان یەکخراوە;تۆفیق وەهبی=دیالێکتەکانی کردە کرمانجی و لوڕی و گۆرانی و زازا",
+["پۆلێنی دیالێکت لە شەرەفنامەدا:|کرمانجی، لوڕ، کەلهوڕ، گۆران|سۆرانی، بادینی|زازا، هەورامی|لەکی، فەیلی","قۆناغی یەکەمی ستانداردکردن بە پلان:|هەڵبژاردنی دیالێکتێک|جێبەجێکردن|قبوڵکردنی جەماوەری|بەهەمەلایەنکردن"]);
+G("کوردۆلۆجی: تیۆرە مێژووییەکان",["پیاوی گەورە: کەسایەتییە بەهێزەکان مێژوو دروست دەکەن.","پێشەنگی (پێشکەوتن): مێژوو بەرەو ئازادی دەڕوات. سووڕی: مێژوو دووبارە دەبێتەوە.","ڕەخنە لە مێژووی کوردی: بتی مێژووی سیاسی، بتی تاک، بتی کرۆنۆلۆژیا."],
+"کارلایل=باوکی تیۆری پیاوی گەورە;نیچە=خاوەنی تیۆری پیاوە بەهێزەکە;ولیام جەیمس=کەسایەتییە مەزنەکانی بە موعجیزەی مێژوو زانی;سپنسەر=کەسایەتییەکان بەرهەمی کۆمەڵگان;سیدنی هووک=تەنها ئەو کەسانە مێژوو دەگۆڕن کە لە کاتی گونجاودا دەردەکەون;ماکۆلی=باوکی تیۆری پێشەنگی;هێنری باکل=خاوەنی کتێبی شارستانیەتی ئینگلتەرا;ئیبن خەلدوون=داهێنەری تیۆری عومران و عەسەبییە;شپنگلەر=خاوەنی کتێبی ڕووخانی ڕۆژئاوا;توینبی=خاوەنی تیۆری ئاستەنگ و وەڵامدانەوە;دانیلیڤسکی=پێشبینی شارستانیەتی سلاڤی نوێی کرد;بتی تاک=مێژوو لە دەوری سەرکردە دەخولێتەوە;بتی کرۆنۆلۆژیا=ڕیزکردنی ڕووداو بە کات لەبری بۆچی و چۆن;قوتابخانەی ئانال=مارک بلۆخ و لوسیان فێڤر توێژینەوەی خەڵکی ئاساییان کرد");
+G("کوردۆلۆجی: کۆمەڵگەی فرەیی",["کۆمەڵگەی فرەیی: زیاتر لە نەتەوە، تائیفە یان کەمایەتییەک لە یەک کیانی سیاسیدا.","ڕەگەزەکان: نەتەوە، ئیتنیک، مەزهەب، کەمایەتی.","یاسای ژمارە ٥ی ساڵی ٢٠١٥ مافی پێکهاتەکان لە هەرێمی کوردستان دەپارێزێت."],
+"قوبرس=نموونەی کەمینەی پڕکێشە لەگەڵ نەتەوەی زاڵ;لوبنان=نموونەی چەند کۆمەڵەی یەکسان;هیند=نموونەی جیاوازیی نەرم بەبێ دابڕانی توند;نەتەوەسازی=دروستکردنی هەستی ناسنامەی هاوبەش;دەوڵەتسازی=دروستکردنی دامەزراوە فەرمییەکان;ئیتنیک=کۆمەڵێکی هاوبەش لە نەریتی کەلتووری لەناو کۆمەڵگەی گەورەتر;تائیفە=کۆمەڵێک کە باوەڕی ئاینیی هاوبەشیان هەیە;لویس ویرس=کەمایەتی بە جیاکاری و نایەکسانی پێناسە دەکات;شارنشینبوون=پەیوەندییە هۆزییەکانی لاواز کرد;تالکۆت پارسۆنز=تیۆریی سیستەمی کۆمەڵایەتی لەسەر نرخە هاوبەشەکان");
+G("English U1: Business, Jobs",["Notes: write key words and main ideas in two columns. Listen for repeated key words.","Grammar: simple present and simple past. -ed sounds /d/, /t/, /əd/.","Speaking: ask for repetition and clarification."],
+"employee=a person who works for someone;degree=what you receive when you finish college;career=a job you learn and then do for many years;application=a form you fill out to try to get a job;requirement=something you need or must have;organized=able to plan your work well;interview=a meeting to decide if you get a job;basic=simple, only what is necessary;counselor=a person trained to help with problems;client=a person who uses a professional service;promotion=a move to a more important job;attire=clothes;show up=to arrive;confident=sure about your ability",
+["Past of 'study':|studied|studyed|studed|studying","The -ed in 'worked' sounds…|/t/|/d/|/əd/|silent","She ___ working on a team.|enjoys|enjoy|are enjoy|enjoying","You didn't hear. You say:|Could you repeat that?|I disagree.|Good luck.|May I add one point?"]);
+G("English U2: Cognitive Science",["T-chart notes: main ideas left, details right (examples, numbers, facts, names, reasons).","Schwa /ə/ is the most common vowel sound and is never stressed.","Brain health: exercise, learning complex new things, good food and sleep."],
+"creativity=using new ideas to make new things;positive thinking=focusing on the good parts of a situation;mistake=something you do that is wrong;difficult=not easy;avoid=to try not to do something;research=studying something to find out more;specific=about one particular thing;combination=two or more things joined together;increase=to make something bigger;optimistic=thinking good things will happen;upset=unhappy or worried;details=examples, numbers, facts and reasons",
+["Which word has a schwa?|about|see|go|my","A T-chart puts details on the…|right|left|top|back"]);
+G("English U3: Sociology, Vacations",["Mark important notes: underline, circle, box, star; ! surprising, ? unclear.","Future plans: be going to + base verb.","Suffixes -ful and -ing make adjectives: wonderful, amazing."],
+"volunteer=someone who works without pay;pretty=beautiful;population=all the people living in a country;exclamation point=note symbol for a surprising fact;question mark=note symbol for something you do not understand;tourist=a person who travels for pleasure;local=belonging to the nearby area",
+["I ___ a tour in Nepal.|am going to join|going join|am go to join|will going","Adjective from 'wonder':|wonderful|wonderness|wonderly|wonderment","To add to a co-presenter:|Can I add something?|I didn't catch that.|See you.|What time is it?"]);
+G("English U4: Body Language",["Informal stories can use the simple present even for past events.","Third person -s sounds /z/, /s/ or /əz/.","Storytelling: eye contact, facial expressions, body language."],
+"eye contact=looking at your listener to connect;facial expression=showing feelings with your face;gesture=a movement of the hands;afraid=feeling fear;investigate=to find out facts about a crime;lie=to say something that is not true;detective=a person who solves crimes;narrative=a story",
+["The -s in 'asks' sounds…|/s/|/z/|/əz/|silent","The -es in 'watches' sounds…|/əz/|/z/|/s/|silent","He ___ when he feels shy.|smiles|smile|smiling|are smiling"]);
+S.push(["کوردۆلۆجی",19,23],["ئینگلیزی (Q Skills)",23,27]);
+let seed=7;const rnd=(a,b)=>a+((seed=seed*48271%2147483647)%(b-a+1));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+S.forEach(([nm,a,z],j)=>{const all=C.slice(a,z).flatMap(c=>[...c.p,...(c.g||[])].map(x=>x.split('=')));
+C.slice(a,z).forEach(c=>{const P=[...c.p,...(c.g||[])].map(x=>x.split('=')),ku=j==3;c.M=[];
+P.forEach(([w,d])=>{const o=shuf(all.filter(x=>x[0]!=w&&x[1]!=d)).slice(0,3);
+c.m.push((ku?'کامیان: ':'Which term matches: ')+d+'|'+w+'|'+o.map(x=>x[0]).join('|'),(ku?'پێناسەی دروستی ':'Meaning of ')+w+':|'+d+'|'+o.map(x=>x[1]).join('|'));
+c.t.push(w+': '+d+'|1',w+': '+o[0][1]+'|0');
+if(w.split(' ').length<4)c.f.push(d+' → ___|'+w.toLowerCase())});
+for(let i=0;i<P.length;i+=4)c.M.push(P.slice(i,i+4).length==4?P.slice(i,i+4):P.slice(-4))})});
+for(let i=0;i<50;i++){const [a,b,c,d]=[rnd(1,9),rnd(0,9),rnd(0,9),rnd(1,9)],v=a*d-b*c,M=`[${a} ${b}; ${c} ${d}]`;
+C[17].f.push(`det ${M} = ___|${v}`);C[17].t.push(i%2?`det ${M} = ${v}|1`:`det ${M} = ${v+rnd(1,5)}|0`);
+C[14].f.push(`${d} × ${M}: bottom-right element = ___|${d*d}`,`[${a} ${b}] × [${c}; ${d}] = ___|${a*c+b*d}`);
+C[18].f.push(`${a}x + y = ${a*b+c}, x = ${b}. y = ___|${c}`)}
+const TOTAL=C.reduce((n,c)=>n+c.m.length+c.t.length+c.f.length+c.M.length,0);
+const $=document.getElementById('app'),T={m:"هەڵبژاردن",t:"ڕاست و هەڵە",f:"بۆشایی پڕبکەرەوە",p:"بەیەکگەیاندن"};
+let best={};try{best=JSON.parse(localStorage.getItem('itq'))||{}}catch(e){}
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const el=(tag,text,cls,par=$)=>{const e=document.createElement(tag);e.textContent=text||'';if(tag!='div'&&tag!='ul')e.style.unicodeBidi='plaintext';if(cls)e.className=cls;par.appendChild(e);return e};
+const btn=(text,fn,cls,par)=>{const b=el('button',text,cls,par);b.onclick=fn;return b};
+const clear=()=>{$.textContent='';scrollTo(0,0)};
+let st={};try{st=JSON.parse(localStorage.getItem('itqs'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('itq',JSON.stringify(best));localStorage.setItem('itqs',JSON.stringify(st))}catch(e){}};
+const ratio=(r,w)=>r+w?`✓ ڕاست ${Math.round(r/(r+w)*100)}% (${r})  ·  ✗ هەڵە ${100-Math.round(r/(r+w)*100)}% (${w})`:'هێشتا وەڵامت نەداوەتەوە';
+const subOf=i=>S.findIndex(x=>i>=x[1]&&i<x[2]);
+const qs=(c,k)=>C[c][k=='p'?'M':k].map(r=>({k,r,c}));
+const every=c=>[...'mtfp'].flatMap(k=>qs(c,k));
+const bar=(r,w,par,cls='')=>{const d=el('span','','bar '+cls+(r+w?' has':''),par);d.setAttribute('aria-hidden','true');el('i','','',d).style.width=(r+w?r/(r+w)*100:0)+'%'};
+const LOOK=[['IT','#4a46d6'],['DB','#0f8a8a'],['[ ]','#b4540a'],['کو','#b0305c'],['EN','#2868c7']];
+function home(){clear();const tot=S.reduce((t,x,j)=>[t[0]+(st[j]||[0])[0],t[1]+(st[j]||[0,0])[1]],[0,0]);
+const hero=el('div','','hero');el('h1','ڕاهێنانی وانەکان','',hero);el('p',`${TOTAL} پرسیار · ${S.length} وانە`,'',hero);bar(...tot,hero);el('small',ratio(...tot),'',hero);
+el('h2','وانەکان');const l=el('div','','list');S.forEach((x,j)=>{const c=btn('',()=>subject(j),'card',l);el('span',LOOK[j][0],'badge',c).style.setProperty?.('--c',LOOK[j][1]);const g=el('span','','grow',c);el('span',x[0],'',g);bar(...(st[j]||[0,0]),g);el('small',ratio(...(st[j]||[0,0])),'',g)});
+btn('سڕینەوەی ئامارەکان',()=>{st={};best={};cs={};miss={};try{localStorage.removeItem('itqc');localStorage.removeItem('itqm')}catch(e){}save();home()})}
+function subject(j){clear();const [name,a,z]=S[j],all=()=>mix(C.slice(a,z).flatMap((x,n)=>every(a+n)));btn('گەڕانەوە',home);el('h1',name);bar(...(st[j]||[0,0]));el('small',ratio(...(st[j]||[0,0])));
+const r=el('div','','row');[30,100].forEach(n=>btn(`تاقیکردنەوە: ${n} پرسیار`,()=>quiz(all().slice(0,n)),'go',r));btn(`هەموو (${all().length})`,()=>quiz(all()),'',r);
+const l=el('div','','list');for(let i=a;i<z;i++)btn(`${i-a+1}. ${C[i].n}${best[i]!=null?' — '+best[i]+'%':''}`,()=>chapter(i),'',l)}
+function chapter(i){clear();const j=subOf(i);btn('گەڕانەوە',()=>subject(j));el('h2',C[i].n);
+const r=el('div','','row');for(const k in T)btn(`${T[k]} (${qs(i,k).length})`,()=>quiz(mix(qs(i,k))),'',r);
+btn('هەموو جۆرەکان',()=>quiz(mix(every(i)),i),'go',r);
+el('h2','پوختەی بەشەکە');const u=el('ul');u.dir=j==3?'rtl':'ltr';C[i].s.forEach(x=>el('li',x,'',u))}
+const norm=s=>s.trim().toLowerCase().replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15).replace('−','-').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,'');
+function quiz(list,key,secs){let n=0,score=0,bad=0,wrong=[];const stop=secs&&Date.now()+secs*1000;let clock,tick;
+const left=()=>{const s=Math.max(0,Math.round((stop-Date.now())/1000));return 'کاتی ماوە '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+if(secs)tick=setInterval(()=>{if(!clock||!clock.isConnected)return clearInterval(tick);clock.textContent=left();if(Date.now()>=stop){n=list.length;show()}},1000);
+function show(){clear();if(n>=list.length)return end();const q=list[n],j=subOf(q.c),ku=j==3;btn('وازهێنان',()=>subject(j));
+el('p',`پرسیاری ${n+1} لە ${list.length} · ${T[q.k]}`);bar(n,list.length-n,$,'prog');el('small',ratio(score,bad));if(secs)clock=el('h2',left());const box=el('div','','list q');box.dir=ku?'rtl':'ltr';let done=false;
+const finish=(ok,ans)=>{done=true;track(q,ok);const s=st[j]=st[j]||[0,0];if(ok){score++;s[0]++}else{bad++;s[1]++;wrong.push([ans,box.dir])}save();el('p',ok?'ڕاستە ✓':'هەڵەیە ✗ — وەڵامی دروست:',ok?'ok':'no');if(!ok)el('p',ans).dir=box.dir;btn('دواتر',()=>{n++;show()},'go')};
+if(q.k=='m'||q.k=='t'){const a=q.r.split('|'),text=a.shift();el('h2',text,'',box);
+const yes=ku?'ڕاست':'True',no=ku?'هەڵە':'False',right=q.k=='m'?a[0]:(a[0]=='1'?yes:no),opts=q.k=='m'?mix(a):[yes,no];
+opts.forEach(o=>{const b=btn(o,()=>{if(done)return;b.className=o==right?'ok':'no';finish(o==right,text+' → '+right)},'',box)})}
+else if(q.k=='f'){const a=q.r.split('|'),text=a.shift();el('h2',text,'',box);const inp=el('input','','',box);inp.setAttribute('aria-label','وەڵام');
+const b=btn('پشکنین',()=>{if(done||!inp.value.trim())return;b.disabled=true;const ok=a.map(norm).includes(norm(inp.value));inp.className=ok?'ok':'no';finish(ok,text+' → '+a[0])},'',box);
+inp.onkeydown=e=>{if(e.key=='Enter')b.click()}}
+else{const pairs=q.r,defs=mix(pairs.map(x=>x[1]));
+const sel=pairs.map(([t])=>{el('h2',t,'',box);const s=el('select','','',box);s.setAttribute('aria-label',t);['—',...defs].forEach(d=>el('option',d,'',s));return s});
+const b=btn('پشکنین',()=>{if(done)return;b.disabled=true;let all=true;sel.forEach((s,x)=>{const ok=s.value==pairs[x][1];s.className=ok?'ok':'no';all=all&&ok});finish(all,pairs.map(x=>x.join(' = ')).join(' · '))},'',box)}}
+function end(){clearInterval(tick);const pc=Math.round(score/list.length*100);if(key!=null){best[key]=Math.max(pc,best[key]||0);save()}
+el('h1',`ئەنجام: ${score} لە ${list.length}`);bar(score,bad);el('p',ratio(score,bad));btn('دووبارەکردنەوە',()=>quiz(mix(list),key,secs),'go');btn('سەرەتا',home);
+if(wrong.length){el('h2','ئەمانە دووبارە بخوێنەوە');const u=el('ul');wrong.forEach(([w,d])=>el('li',w,'',u).dir=d)}}
+show()}
+let cs={},miss={};try{cs=JSON.parse(localStorage.getItem('itqc'))||{};miss=JSON.parse(localStorage.getItem('itqm'))||{}}catch(e){}
+const idOf=q=>q.c+':'+q.k+':'+C[q.c][q.k=='p'?'M':q.k].indexOf(q.r);
+function track(q,ok){const s=cs[q.c]=cs[q.c]||[0,0];s[ok?0:1]++;if(ok)delete miss[idOf(q)];else miss[idOf(q)]=1;try{localStorage.setItem('itqc',JSON.stringify(cs));localStorage.setItem('itqm',JSON.stringify(miss))}catch(e){}}
+function exams(){clear();el('h1','تاقیکردنەوەی کاتدار');el('p','٣٠ پرسیار لە ٣٠ خولەکدا.');const l=el('div','','list');S.forEach(([n,a,z])=>btn(n,()=>quiz(mix(C.slice(a,z).flatMap((x,i)=>every(a+i))).slice(0,30),null,1800),'',l))}
+function weak(){clear();el('h1','خاڵە لاوازەکانت');const w=Object.keys(cs).map(i=>[+i,cs[i][0]/(cs[i][0]+cs[i][1])]).filter(x=>x[1]<.7).sort((a,b)=>a[1]-b[1]);
+el('p',w.length?'ئەو بەشانەی کەمتر لە ٧٠٪ـت هێناوە:':Object.keys(cs).length?'هیچ بەشێکت لە خوار ٧٠٪ نییە.':'سەرەتا چەند پرسیارێک وەڵام بدەرەوە.');const l=el('div','','list');w.forEach(([i])=>{const b=btn('',()=>chapter(i),'',l);el('span',C[i].n,'grow',b);bar(...cs[i],b);el('small',ratio(...cs[i]),'',b)})}
+function mistakes(){clear();el('h1','هەڵەکانم');const list=Object.keys(miss).map(id=>{const [c,k,i]=id.split(':');return {c:+c,k,r:C[c][k=='p'?'M':k][i]}}).filter(q=>q.r);
+el('p',list.length?`${list.length} پرسیار چاوەڕێی دووبارەکردنەوەن. کە ڕاست وەڵامی بدەیتەوە، لێرە لادەچێت.`:'هیچ هەڵەیەکت نییە.');if(list.length)btn('ڕاهێنان لەسەریان',()=>quiz(mix(list).slice(0,30)),'go')}
+[['سەرەتا',home],['تاقیکردنەوە',exams],['خاڵی لاواز',weak],['هەڵەکانم',mistakes]].forEach(([t,f])=>btn(t,f,'',document.getElementById('nav')));
+home();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>

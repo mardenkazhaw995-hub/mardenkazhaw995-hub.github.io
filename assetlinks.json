@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.mardenkazhaw995_hub.twa",
+        "sha256_cert_fingerprints": ["B4:5F:7D:C8:F4:0E:7A:17:3C:A6:78:32:33:02:6A:E8:06:9D:A6:4F:4A:C5:32:A6:84:7E:7E:06:4F:4B:84:30"]
+      }
+    }]
